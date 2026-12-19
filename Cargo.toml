@@ -1,0 +1,29 @@
+[package]
+name = "delta-t"
+version = "0.1.0"
+edition = "2021"
+description = "Delta T (TT − UT) from observed tables and historical models, with a Terrestrial Time Julian Day type"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/neilg63/delta-t"
+documentation = "https://docs.rs/delta-t"
+readme = "README.md"
+keywords = ["astronomy", "delta-t", "julian-day", "terrestrial-time", "time"]
+categories = ["science", "date-and-time"]
+
+[features]
+default = []
+# ΔT before the observed table, back to 720 BC, from the spline fitted to the historical record
+# of eclipses by Morrison, Stephenson, Hohenkerk & Zawilski (2021). Without it the supported range begins with the table, in 1657.
+historical = []
+serde = ["dep:serde", "julian_day_converter/serde"]
+
+[dependencies]
+# Only its Julian Day type: no date-time library comes with it.
+julian_day_converter = { version = "0.5", default-features = false, features = ["jd_ut"] }
+serde = { version = "1", default-features = false, features = ["derive"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[package.metadata.docs.rs]
+all-features = true
